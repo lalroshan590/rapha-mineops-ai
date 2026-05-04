@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rapha MineOps AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Rapha MineOps AI home">
+        <span class="brand-mark">R</span>
+        <span>
+          <strong>Rapha MineOps AI</strong>
+          <small>Mining project command</small>
+        </span>
+      </a>
+
+      <nav class="side-nav" aria-label="Primary">
+        <a class="is-active" href="#overview">Overview</a>
+        <a href="#projects">Projects</a>
+        <a href="#ai-planner">AI Planner</a>
+        <a href="#field-log">Field Log</a>
+      </nav>
+
+      <div class="site-chip">
+        <span class="signal-dot"></span>
+        <span>12 live data streams</span>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Operations center</p>
+          <h1>Manage mine projects, risk, compliance, equipment, and schedules in one AI workspace.</h1>
+        </div>
+        <div class="top-actions">
+          <button id="simulateSync" class="icon-button" type="button" aria-label="Run AI sync" title="Run AI sync">AI</button>
+          <button id="exportBrief" class="button button-secondary" type="button">Export brief</button>
+        </div>
+      </header>
+
+      <section id="overview" class="overview-grid" aria-label="Portfolio overview">
+        <article class="metric-panel">
+          <span>Portfolio health</span>
+          <strong id="portfolioHealth">0%</strong>
+          <div class="meter"><span id="healthMeter"></span></div>
+        </article>
+        <article class="metric-panel">
+          <span>Projects on track</span>
+          <strong id="onTrackCount">0</strong>
+          <p id="riskSummary">Loading project risk...</p>
+        </article>
+        <article class="metric-panel">
+          <span>Open budget exposure</span>
+          <strong id="budgetExposure">$0M</strong>
+          <p>AI model flags variance above plan.</p>
+        </article>
+        <article class="metric-panel">
+          <span>Critical permits</span>
+          <strong id="permitCount">0</strong>
+          <p>Approvals due in the next 30 days.</p>
+        </article>
+      </section>
+
+      <section class="workspace-grid">
+        <section id="projects" class="panel projects-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Project portfolio</p>
+              <h2>Active mining projects</h2>
+            </div>
+            <label class="field small-field">
+              <span>Filter</span>
+              <select id="riskFilter">
+                <option value="all">All risk levels</option>
+                <option value="High">High risk</option>
+                <option value="Medium">Medium risk</option>
+                <option value="Low">Low risk</option>
+              </select>
+            </label>
+          </div>
+          <div id="projectList" class="project-list" aria-live="polite"></div>
+        </section>
+
+        <aside id="ai-planner" class="panel ai-panel">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">AI planner</p>
+              <h2 id="selectedProjectName">Project intelligence</h2>
+            </div>
+            <span id="riskBadge" class="risk-badge">Risk</span>
+          </div>
+
+          <div class="mine-map" aria-label="Mine site production visualization">
+            <svg viewBox="0 0 520 260" role="img" aria-labelledby="mineMapTitle">
+              <title id="mineMapTitle">Mine site haul route and pit zones</title>
+              <defs>
+                <linearGradient id="oreGradient" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#d6b15e"/>
+                  <stop offset="100%" stop-color="#516b5b"/>
+                </linearGradient>
+              </defs>
+              <path d="M36 214 C92 132 138 170 194 94 C253 16 328 74 388 44 C445 16 491 64 498 122 C506 192 436 229 336 220 C228 211 102 254 36 214Z" fill="url(#oreGradient)" opacity="0.24"/>
+              <path d="M64 196 C124 143 193 154 249 105 C306 55 394 67 464 105" fill="none" stroke="#445b4c" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 22"/>
+              <path d="M96 207 L196 170 L288 198 L421 142" fill="none" stroke="#c26d38" stroke-width="5" stroke-linecap="round"/>
+              <circle id="pitA" cx="148" cy="154" r="30"/>
+              <circle id="pitB" cx="302" cy="112" r="38"/>
+              <circle id="pitC" cx="422" cy="145" r="26"/>
+              <rect x="78" y="68" width="86" height="34" rx="7"/>
+              <rect x="337" y="184" width="112" height="34" rx="7"/>
+            </svg>
+          </div>
+
+          <dl class="detail-grid">
+            <div>
+              <dt>Next milestone</dt>
+              <dd id="nextMilestone">-</dd>
+            </div>
+            <div>
+              <dt>Forecast delay</dt>
+              <dd id="delayForecast">-</dd>
+            </div>
+            <div>
+              <dt>Ore movement</dt>
+              <dd id="oreMovement">-</dd>
+            </div>
+            <div>
+              <dt>Safety index</dt>
+              <dd id="safetyIndex">-</dd>
+            </div>
+          </dl>
+
+          <div class="recommendation-box">
+            <p class="mini-label">Recommended action</p>
+            <p id="aiRecommendation">Select a project to view AI recommendations.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="operations-grid">
+        <section class="panel">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">Schedule</p>
+              <h2>AI prioritized tasks</h2>
+            </div>
+          </div>
+          <div id="taskList" class="task-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">Compliance</p>
+              <h2>Permit watchlist</h2>
+            </div>
+          </div>
+          <div id="permitList" class="permit-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">Assets</p>
+              <h2>Equipment readiness</h2>
+            </div>
+          </div>
+          <div id="equipmentList" class="equipment-list"></div>
+        </section>
+      </section>
+
+      <section id="field-log" class="panel form-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Create project</p>
+            <h2>Add a mining project scenario</h2>
+          </div>
+          <p class="section-note">The AI score estimates schedule and compliance risk from your inputs.</p>
+        </div>
+
+        <form id="projectForm" class="project-form" novalidate>
+          <label class="field">
+            <span>Project name</span>
+            <input id="projectName" name="projectName" type="text" placeholder="North Ridge Expansion" required>
+          </label>
+          <label class="field">
+            <span>Mine type</span>
+            <select id="mineType" name="mineType">
+              <option>Open pit</option>
+              <option>Underground</option>
+              <option>Processing plant</option>
+              <option>Exploration</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Location</span>
+            <input id="location" name="location" type="text" placeholder="Odisha, India" required>
+          </label>
+          <label class="field">
+            <span>Budget remaining ($M)</span>
+            <input id="budget" name="budget" type="number" min="1" value="42" required>
+          </label>
+          <label class="field">
+            <span>Schedule progress (%)</span>
+            <input id="progress" name="progress" type="range" min="5" max="95" value="58">
+          </label>
+          <label class="field">
+            <span>Permit pressure</span>
+            <select id="permitPressure" name="permitPressure">
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+            </select>
+          </label>
+          <label class="field field-wide">
+            <span>Field note</span>
+            <textarea id="fieldNote" name="fieldNote" rows="4" placeholder="Paste a shift report, constraint, incident, or stakeholder update."></textarea>
+          </label>
+          <div class="form-actions">
+            <button class="button button-primary" type="submit">Generate AI project</button>
+            <button class="button button-secondary" type="reset">Clear</button>
+          </div>
+          <p id="formMessage" class="form-message" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
